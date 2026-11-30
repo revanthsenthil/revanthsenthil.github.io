@@ -142,6 +142,36 @@ nav a:hover {
   color: var(--accent-color);
 }
 
+/* cv link: letters swap to a download icon on hover, same hover color */
+.nav-cv {
+  display: inline-grid;
+  place-items: center;
+}
+
+.nav-cv-text,
+.nav-cv-icon {
+  grid-area: 1 / 1;
+  transition: opacity var(--transition), transform var(--transition);
+}
+
+.nav-cv-icon {
+  opacity: 0;
+  transform: translateY(-4px);
+  font-size: 0.9em;
+}
+
+.nav-cv:hover .nav-cv-text,
+.nav-cv:focus-visible .nav-cv-text {
+  opacity: 0;
+  transform: translateY(4px);
+}
+
+.nav-cv:hover .nav-cv-icon,
+.nav-cv:focus-visible .nav-cv-icon {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 #theme-toggle {
   background: none;
   border: 1px solid var(--border-color);
@@ -1025,39 +1055,6 @@ section h2 {
 }
 
 /* ========================================
-   RESUME PAGE
-   ======================================== */
-
-.resume-page {
-  padding: var(--spacing-2xl);
-}
-
-.resume-page section {
-  margin-bottom: var(--spacing-2xl);
-  padding: var(--spacing-xl);
-  background-color: var(--bg-secondary);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--border-color);
-}
-
-.resume-page h2 {
-  font-size: 1.5rem;
-  font-weight: 700;
-  margin-bottom: var(--spacing-lg);
-  border-bottom: 2px solid var(--accent-color);
-  padding-bottom: var(--spacing-md);
-  display: inline-block;
-}
-
-.resume-page embed {
-  width: 100%;
-  height: 600px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-color);
-  margin: var(--spacing-lg) 0;
-}
-
-/* ========================================
    CONTACT PAGE
    ======================================== */
 
@@ -1192,28 +1189,6 @@ section h2 {
    BUTTONS
    ======================================== */
 
-.download-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--spacing-md) var(--spacing-lg);
-  background-color: var(--accent-color);
-  color: var(--bg-primary);
-  text-decoration: none;
-  border-radius: var(--radius-md);
-  font-weight: 600;
-  font-size: 0.95rem;
-  transition: all var(--transition);
-  border: none;
-  cursor: pointer;
-}
-
-.download-button:hover {
-  background-color: var(--accent-hover);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.3);
-}
-
 /* ========================================
    FOOTER
    ======================================== */
@@ -1336,6 +1311,11 @@ footer {
     background-color: var(--bg-secondary);
   }
 
+  nav ul a.nav-cv {
+    display: grid;
+    justify-items: start;
+  }
+
   main {
     padding: var(--spacing-lg);
   }
@@ -1367,10 +1347,6 @@ footer {
   .paper img {
     width: 100%;
     height: 200px;
-  }
-
-  .resume-page embed {
-    height: 400px;
   }
 
   .social-icons {

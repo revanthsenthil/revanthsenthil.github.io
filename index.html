@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Revanth Senthilkumaran | Robot Learning Researcher</title>
-  <meta name="description" content="Revanth Senthilkumaran is a robot learning researcher at Carnegie Mellon working on embodied reasoning, cross-embodiment learning, and learning from demonstrations.">
+  <meta name="description" content="Revanth Senthilkumaran is a robot learning researcher at Carnegie Mellon working on embodied reasoning, long-horizon manipulation, and cross-embodiment learning through representation learning.">
   <link rel="stylesheet" href="css/styles.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
@@ -62,7 +62,7 @@
       <div class="description">
         <h1>revanth senthilkumaran</h1>
         <p class="role">M.S. Robotics, Carnegie Mellon University<br>Robot Learning Intern, <a href="https://www.bosch.com/research/bcai/#:~:text=TU%20Wien-,Carnegie%20Mellon%20University,-University%20of%20T%C3%BCbingen" target="_blank" rel="noopener noreferrer">Bosch Center for AI</a></p>
-        <p class="research-summary">I build robot learning systems that reason about physical interaction and transfer manipulation skills across embodiments, tasks, and environments.</p>
+        <p class="research-summary">I work on embodied reasoning, long-horizon manipulation, and cross-embodiment learning, and I approach all three through representation learning.</p>
         <div class="social-icons">
         <a href="https://github.com/revanthsenthil" target="_blank" aria-label="GitHub" title="GitHub">
           <i class="fab fa-github"></i>
@@ -103,19 +103,19 @@
       </div>
       <div class="about-content">
         <h2>research</h2>
-        <p class="research-vision">My goal is to develop <strong>general-purpose manipulation policies</strong> that combine perception, reasoning, and action—and can reuse knowledge across different robot bodies rather than learning every skill from scratch.</p>
+        <p class="research-vision">People keep track of what they were doing, learn by watching others, and learn from their own mistakes. My goal is to learn <strong>representations that carry skills, context, and tasks</strong> across long horizons and across different robot bodies, so robots can reuse what they and other robots have learned instead of being taught every skill from scratch.</p>
 
         <div class="current-work">
           <p class="eyebrow">currently</p>
-          <p>At CMU and the <a href="https://www.bosch.com/research/bcai/" target="_blank" rel="noopener noreferrer">Bosch Center for AI</a>, I study embodied reasoning and cross-embodiment robot learning, co-advised by <a href="https://jonfranc.com/" target="_blank" rel="noopener noreferrer">Dr. Jonathan Francis</a> and <a href="https://www.meche.engineering.cmu.edu/directory/bios/zhao-ding.html" target="_blank" rel="noopener noreferrer">Prof. Ding Zhao</a>. I am especially interested in how demonstrations, video, and interaction data can help robots acquire manipulation skills that generalize.</p>
+          <p>At CMU and the <a href="https://www.bosch.com/research/bcai/" target="_blank" rel="noopener noreferrer">Bosch Center for AI</a>, co-advised by <a href="https://jonfranc.com/" target="_blank" rel="noopener noreferrer">Dr. Jonathan Francis</a> and <a href="https://www.meche.engineering.cmu.edu/directory/bios/zhao-ding.html" target="_blank" rel="noopener noreferrer">Prof. Ding Zhao</a>, I have worked on explicit task-state representations for long-horizon manipulation (<a href="https://revanthsenthil.github.io/remm/" target="_blank">REMM</a>) and on transferring manipulation from human and robot demonstrations across embodiments (<a href="https://egox-dream.github.io/" target="_blank" rel="noopener noreferrer">EgoX</a>, <a href="https://humanoid-touch-dream.github.io/" target="_blank" rel="noopener noreferrer">Humanoid Touch Dream</a>). I am now exploring whether one robot's experience can help another learn long-horizon tasks from fewer demonstrations.</p>
         </div>
         
         <div class="research-interests">
           <h3>questions I want to explore</h3>
           <ul>
-            <li>How can a robot reason about objects, contacts, and task constraints before it acts?</li>
-            <li>How can demonstrations and human video provide scalable supervision for manipulation?</li>
-            <li>What representations let a learned skill transfer across embodiments and environments?</li>
+            <li><strong>Long-horizon manipulation:</strong> What should a learned representation keep about a task in progress (what has been done, what it depended on, what remains) so a robot can be interrupted and resume with the right context?</li>
+            <li><strong>Cross-embodiment learning:</strong> Which parts of that representation can be shared between robots, and which must each robot ground in its own perception and body?</li>
+            <li><strong>Embodied reasoning:</strong> How should a robot that can draw on a vision-language-action model, a world-action model, and its own memory decide what to do next?</li>
           </ul>
         </div>
 

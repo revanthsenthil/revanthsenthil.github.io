@@ -159,7 +159,7 @@
 
   <section id="videos">
     <h2>Rollouts</h2>
-    <p class="lead">All clips are LIBERO-CF simulation with frozen π0.5. “Detector + memory” uses no simulator information: masks come from Grounding DINO, SAM and DINOv2, with keep/erase decisions carried into the wrist view.</p>
+    <p class="lead">All clips are LIBERO-CF simulation with frozen π0.5. “Detector + tracking” (labelled “memory” in the clips) uses no simulator information: masks come from Grounding DINO, SAM and DINOv2, and a tracker carries keep/erase decisions across calls and into the wrist view.</p>
     <div class="vgrid">
       <div class="wide">
         <span class="tag">same start · same noise</span>
@@ -173,12 +173,12 @@
       <div class="wide">
         <span class="tag">task 13</span>
         <video src="v/roll_t13.mp4" poster="v/roll_t13.jpg" autoplay muted loop playsinline></video>
-        <p class="cap"><i>“pick up the black bowl on the wooden cabinet and place it on the plate.”</i> The requested bowl is on top of the cabinet; the other bowl is in the open drawer. The original policy takes the drawer bowl. Without memory, the detector loses the decision once the wrist camera takes over and does the same; with memory, the robot takes the bowl on top of the cabinet.</p>
+        <p class="cap"><i>“pick up the black bowl on the wooden cabinet and place it on the plate.”</i> The requested bowl is on top of the cabinet; the other bowl is in the open drawer. The original policy takes the drawer bowl. Without tracking, the detector loses the decision once the wrist camera takes over and does the same; with tracking, the robot takes the bowl on top of the cabinet.</p>
       </div>
       <div>
         <span class="tag">task 14</span>
         <video src="v/roll_t14.mp4" poster="v/roll_t14.jpg" autoplay muted loop playsinline></video>
-        <p class="cap"><i>“pick up the ramekin and place it on the plate.”</i> Left: original policy. Right: detector + memory.</p>
+        <p class="cap"><i>“pick up the ramekin and place it on the plate.”</i> Left: original policy. Right: detector + tracking.</p>
       </div>
       <div>
         <span class="tag">wrist camera</span>
@@ -188,10 +188,10 @@
       <div class="wide">
         <span class="tag">held-out objects</span>
         <video src="v/roll_banana.mp4" poster="v/roll_banana.jpg" autoplay muted loop playsinline></video>
-        <p class="cap">A scene with objects π0.5 never trained on, such as a banana. Left: original. Middle: simulator masks. Right: detector + memory.</p>
+        <p class="cap">A scene with objects π0.5 never trained on, such as a banana. Left: original. Middle: simulator masks. Right: detector + tracking.</p>
       </div>
       <div class="wide">
-        <span class="tag fail">failure case</span>
+        <span class="tag fail">development rollout</span>
         <video src="v/roll_t5.mp4" poster="v/roll_t5.jpg" autoplay muted loop playsinline style="max-width:680px"></video>
         <p class="cap"><i>“pick up the ramekin”</i> with every other object erased. Removing objects does not remove fixtures: with the drawer open (left) the robot ends over the plate without placing the ramekin, while with the drawer closed (right) it places the ramekin.</p>
       </div>
@@ -313,11 +313,11 @@ showR(0);
 // ---------- ablations ----------
 const A=[
   {n:['Unedited','One random<br>object','Trained<br>object only','By<br>category','All un-<br>referred'], c:['u','b','b','b','o'], v:[24.0,29.3,54.9,62.0,81.1],
-   cap:'Which object is erased matters, not editing itself: erasing only the object the policy was trained to move beats a random object by 25.6 points [7.3, 46.0]. Removing by category keeps lookalikes of the target.'},
+   cap:'Which object is erased matters, not editing itself: erasing only the object associated with the original task beats a random object by 25.6 points [7.3, 46.0]. Category-based removal in both cameras keeps lookalikes of the target. Random and trained-object arms use rendered fill; category and all-unreferred use Telea.'},
   {n:['Unedited','Decisions<br>1–4','Decisions<br>1–8','Decisions<br>9–16','Decision 9<br>onward','Every<br>decision'], c:['u','b','b','b','b','o'], v:[24.0,48.5,78.1,30.4,34.8,81.1],
-   cap:'The policy commits to a target in its first few chunks. Editing only the first 8 decisions matches editing all of them (−2.9 points [−9.3, +3.1]); starting at decision 9 loses 46 points.'},
+   cap:'The policy commits to a target in its first few chunks. Editing only decisions 1–8 recovers most of the placement gain (78.1% vs 81.1%), but wrong-object placements rise from zero to 40; starting at decision 9 gives 34.8%.'},
   {n:['Unedited','Wrist<br>only','External<br>only','Both<br>cameras'], c:['u','b','b','d'], v:[24.0,36.0,50.0,67.9],
-   cap:'With detector masks, both cameras are needed: each view alone leaves the familiar object visible to the policy.'}
+   cap:'With detector masks, both cameras are needed: each view alone leaves the familiar object visible to the policy. The policy received both camera streams in every condition.'}
 ];
 function showA(k){ const a=A[k]; document.getElementById('chart3').innerHTML=''; draw('chart3','xl3',a.n.map((n,i)=>({n,c:a.c[i],v:a.v[i]})),100,v=>v.toFixed(1)+'%'); document.getElementById('acap').textContent=a.cap; }
 document.querySelectorAll('#aTabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#aTabs button').forEach(x=>x.classList.toggle('on',x===b)); showA(+b.dataset.a); });
